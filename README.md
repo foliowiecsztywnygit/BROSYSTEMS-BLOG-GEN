@@ -1,67 +1,51 @@
-# AI Content Engine Turbo
+# BROSYSTEMS SEO Content Engine v2
 
-Scentralizowany mikroserwis Node.js (TypeScript) do automatycznego generowania i publikowania zoptymalizowanych artykułów SEO na blogi klientów. Działa 24/7 w oparciu o harmonogram zadań (cron).
+Scentralizowany mikroserwis Node.js (TypeScript) do generowania i publikowania wartościowych, zweryfikowanych artykułów SEO dla bloga B2B (`brosystems.pl`) oraz blogów klientów noclegowych (B2C).
 
-## Funkcjonalności
+## Najważniejsze funkcje (v2)
 
-- **Automatyzacja Cron:** Samodzielne generowanie treści w zdefiniowanych odstępach czasu.
-- **AI & Web Search:** Wykorzystuje model `gpt-4o` (OpenAI), który posiada szeroką wiedzę o trendach i sezonowości, dostarczając spersonalizowane treści.
-- **GitOps (GitHub API):** Bezpośrednia publikacja artykułów na GitHubie (jako pliki `.md` z poprawnym Frontmatter).
-- **Zarządzanie Historią:** Zapobiega duplikowaniu tytułów – pamięta ostatnio poruszane tematy.
+- **Backlog SEO (1 intencja = 1 URL):** B2B korzysta z zaplanowanej kolejki 30 tematów w `config/topics/brosystems.json` (zero fake case studies, zero fake wywiadów, zero powielania Google Moja Firma). B2C korzysta z matrycy realnych intencji turystycznych opartych o `keywords` i `verifiedFacts`.
+- **Single Source of Truth = GitHub:** przed każdym generowaniem silnik synchronizuje istniejące wpisy z repozytorium klienta (z lokalnym cache po `sha` w `data/repo-cache.json`), aby zapobiegać kanibalizacji i budować **prawdziwe linkowanie wewnętrzne** (`relatedSlugs` + linki kontekstowe).
+- **Weryfikacja faktów przez OpenAI Responses API (`web_search`):** 2-etapowy pipeline najpierw zbiera aktualne fakty (Polska, `Europe/Warsaw`), a dopiero potem generuje artykuł przy `temperature: 0.5`.
+- **Twardy Quality Gate:** blokuje publikację duplikatów (kanibalizacja), zmyślonych case studies/wywiadów, AI-klisz, keyword stuffingu, nieistniejących linków wewnętrznych i za krótkich tekstów (z 1 automatyczną próbą naprawy).
+- **Tryb Pull Request dla B2B (`publishMode: "pr"`):** dla `brosystems` otwiera Pull Request z raportem QA i źródłami do akceptacji przed wdrożeniem; dla B2C publikuje bezpośrednio (`publishMode: "direct"`).
+- **Niezawodność kolejki i alerty e-mail (SMTP):**
+  - Twarde timeouty na wszystkie wywołania (OpenAI, GitHub, Coolify webhook) i na cały job (`5 min`), `try...finally` w kolejce oraz watchdog (`>15 min` -> `/health` zwraca HTTP `500`, żeby Coolify sam zrestartował kontener).
+  - Powiadomienia e-mail (SMTP / `nodemailer`) przy błędach krytycznych (quota OpenAI, błąd GitHuba, odrzucenie przez Quality Gate, zawieszona kolejka) oraz link do każdego nowego PR B2B.
+  - Wyłączone automatyczne generowanie przy restarcie kontenera (`RUN_ON_STARTUP=false` domyślnie).
 
-## Struktura Katalogów
-- `config/clients.json` - konfiguracja każdego klienta (wymaga zmapowania wolumenu).
-- `data/history.json` - plik bazodanowy historii tematów (wymaga zmapowania wolumenu dla persystencji).
+## Struktura katalogów
+
+- `config/clients.json` — lista klientów, rozłożone harmonogramy cron, `publishMode`, `verifiedFacts`.
+- `config/topics/brosystems.json` — backlog tematów SEO B2B (1 intencja = 1 URL).
+- `data/history.json` — historia opublikowanych artykułów z metadanymi (`topicId`, `slug`, `pillar`, `url`).
+- `data/repo-cache.json` — cache metadanych wpisów z GitHuba kluczowany po `sha`.
 
 ## Wdrożenie w Coolify (Docker)
 
-Ten mikroserwis jest w pełni zoptymalizowany pod kątem wdrożenia w [Coolify](https://coolify.io/).
+### 1. Zmienne środowiskowe
 
-### 1. Wymagane zmienne środowiskowe (Environment Variables)
+Pełna lista w `.env.example`. Najważniejsze:
+- `OPENAI_API_KEY` — klucz API OpenAI (z dostępem do `gpt-4.1` i Responses API `web_search`).
+- `GITHUB_TOKEN` — token GitHuba z uprawnieniami `contents: write` oraz **`pull_requests: write`** (wymagane dla trybu PR w `brosystems`).
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `ALERT_EMAIL_TO` — konfiguracja alertów e-mail i powiadomień o nowych PR.
+- `TRIGGER_SECRET` — opcjonalny sekret dla ręcznego wywołania pojedynczego klienta przez `POST /trigger/:clientId`.
 
-W panelu Coolify przejdź do swojego serwisu i dodaj następujące zmienne:
+### 2. Persistent Storage w Coolify
 
-- `OPENAI_API_KEY` - klucz API z OpenAI.
-- `GITHUB_TOKEN` - Twój uniwersalny klucz do GitHuba (Personal Access Token), który ma uprawnienia do edytowania repozytoriów wszystkich klientów.
+- `/app/data` — persystencja `history.json` oraz `repo-cache.json`.
+- `/app/config` — tylko jeśli chcesz edytować `clients.json` poza repozytorium (uwaga: zmapowanie pustego wolumenu na `/app/config` nadpisze pliki z obrazu Docker, w tym `config/topics/brosystems.json`!).
 
-### 2. Mapowanie Wolumenów (Storage)
+### 3. Endpointy diagnostyczne i sterujące
 
-W Coolify skonfiguruj "Persistent Storage" (Storage w zakładce serwisów):
-- Mapowanie do `/app/config` - aby przetrzymywać konfigurację `clients.json`.
-- Mapowanie do `/app/data` - aby zapisywać i nie tracić historii `history.json` podczas restartów kontenera.
+- `GET /health` — zwraca JSON ze stanem kolejki, czasem działania oraz ostatnim sukcesem/błędem każdego klienta (zwraca `500`, jeśli kolejka utknie > 15 min).
+- `POST /trigger/:clientId` — ręczne dodanie konkretnego klienta do kolejki (wymaga nagłówka `Authorization: Bearer <TRIGGER_SECRET>`).
 
-### 3. Konfiguracja Klientów
+## Uruchomienie lokalne i testy
 
-Przykładowy plik `config/clients.json`:
-
-```json
-[
-  {
-    "clientId": "domki-koscielisko",
-    "clientName": "Domki pod Giewontem",
-    "clientType": "całoroczne domki z sauną",
-    "location": "Kościelisko, Podhale",
-    "attractionsList": ["Dolina Kościeliska (800m)", "Termy Chocholowskie (8km)", "Witów-Ski (5km)"],
-    "keywords": ["domki kościelisko", "noclegi z sauną podhale", "gdzie na majówkę w góry"],
-    "githubRepo": "twoj-username/domki-koscielisko-web",
-    "destinationFolder": "src/content/blog",
-    "cronSchedule": "0 9 * * 1"
-  }
-]
-```
-
-## Lokalne Uruchomienie
-
-1. Sklonuj repozytorium.
-2. Skopiuj plik `.env.example` (jeśli istnieje) lub stwórz plik `.env` i uzupełnij klucze.
-3. Wykonaj komendę:
 ```bash
 npm install
-npm run dev
-```
-
-Podczas pracy w trybie produkcyjnym użyj:
-```bash
 npm run build
-npm start
+npm test
+npm run dev
 ```

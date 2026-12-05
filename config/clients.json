@@ -7,7 +7,7 @@
     "attractionsList": [
       "Gubałówka (30-40 min spacerem)",
       "Centrum Zakopanego (krótki dojazd)",
-      "Kameralne stoki narciarskie"
+      "Kameralne stoki narciarskie w Zębie i okolicy"
     ],
     "keywords": [
       "domki pod gubałówką",
@@ -15,9 +15,17 @@
       "domki z balią ząb",
       "spokojny nocleg blisko zakopanego"
     ],
+    "verifiedFacts": [
+      "Obiekt: Domki na Zrąbku Pod Gubałówką — domki premium z balią ogrodową",
+      "Lokalizacja: Nowe Bystre / Ząb, pod Gubałówką (Podhale)",
+      "Dojście spacerem na Gubałówkę zajmuje ok. 30-40 minut",
+      "Krótki dojazd autem do centrum Zakopanego oraz pobliskich kameralnych stoków narciarskich"
+    ],
     "githubRepo": "foliowiecsztywnygit/domkinazrabkupodgubalowka",
     "destinationFolder": "src/content/blog",
-    "cronSchedule": "0 9 * * 1",
+    "publishMode": "direct",
+    "enableWebSearch": true,
+    "cronSchedule": "0 8 * * 1",
     "deployWebhookUrl": "http://51.68.130.22:8000/api/v1/deploy?uuid=fwc254lc3me2sc030cq94i6w&force=false"
   },
   {
@@ -36,9 +44,17 @@
       "pokoje zakopane widok na góry",
       "nocleg blisko szlaków zakopane"
     ],
+    "verifiedFacts": [
+      "Obiekt: Willa Szymkówka — pokoje w stylu Modern Alpine",
+      "Adres: Zakopane, ul. Strążyska 1H",
+      "Kilka kroków do wejścia w Dolinę Strążyską i szlaków Tatrzańskiego Parku Narodowego",
+      "Górski strumyk bezpośrednio przy posesji"
+    ],
     "githubRepo": "foliowiecsztywnygit/Willa-Szymk-wka",
     "destinationFolder": "src/content/blog",
-    "cronSchedule": "0 9 * * 1",
+    "publishMode": "direct",
+    "enableWebSearch": true,
+    "cronSchedule": "0 10 * * 1",
     "deployWebhookUrl": "http://51.68.130.22:8000/api/v1/deploy?uuid=c7togiqaot6ms638w9ybwg20&force=false"
   },
   {
@@ -57,9 +73,16 @@
       "pokoje bańska wyżna",
       "tani nocleg z aneksem podhale"
     ],
+    "verifiedFacts": [
+      "Obiekt: Tatrzański Wierch — kameralna agroturystyka z widokiem na Tatry",
+      "Lokalizacja: Bańska Wyżna, Podhale",
+      "W pobliżu: Termy Chochołowskie, wyciąg narciarski CzerwienneSki oraz Karczma WiYRCHowo"
+    ],
     "githubRepo": "foliowiecsztywnygit/tatrza-ski-wierch",
     "destinationFolder": "src/content/blog",
-    "cronSchedule": "0 9 * * 1",
+    "publishMode": "direct",
+    "enableWebSearch": true,
+    "cronSchedule": "0 12 * * 1",
     "deployWebhookUrl": "http://51.68.130.22:8000/api/v1/deploy?uuid=h1chad4l5b9zj5f9nniz7te3&force=false"
   },
   {
@@ -68,9 +91,9 @@
     "clientType": "luksusowe domki wakacyjne (do 14 osób)",
     "location": "Dzianisz (9 km od Zakopanego)",
     "attractionsList": [
-      "Termy Chochołowskie (2km)",
-      "Stacja narciarska Witów Ski (2km)",
-      "Centrum Zakopanego (9km)"
+      "Termy Chochołowskie (2 km)",
+      "Stacja narciarska Witów Ski (2 km)",
+      "Centrum Zakopanego (9 km)"
     ],
     "keywords": [
       "luksusowe domki dzianisz",
@@ -78,9 +101,17 @@
       "duże domki w górach",
       "domki dla 14 osób podhale"
     ],
+    "verifiedFacts": [
+      "Obiekt: Osada Dzianisz N°54 — luksusowe domki wakacyjne mieszczące do 14 osób",
+      "Lokalizacja: Dzianisz, 9 km od centrum Zakopanego",
+      "Termy Chochołowskie w odległości ok. 2 km",
+      "Stacja narciarska Witów Ski w odległości ok. 2 km"
+    ],
     "githubRepo": "foliowiecsztywnygit/osadadzianiszn54",
     "destinationFolder": "src/content/blog",
-    "cronSchedule": "0 9 * * 1",
+    "publishMode": "direct",
+    "enableWebSearch": true,
+    "cronSchedule": "0 8 * * 2",
     "deployWebhookUrl": "http://51.68.130.22:8000/api/v1/deploy?uuid=m395a5qaz71g99qnli4h3d41&force=false"
   },
   {
@@ -89,7 +120,7 @@
     "clientType": "luksusowe domki z ruską banią i sauną",
     "location": "Dzianisz, ul. Dworska",
     "attractionsList": [
-      "Tatrzański Park Narodowy (6km)",
+      "Tatrzański Park Narodowy (6 km)",
       "Widok z tarasu na Giewont",
       "Termy Chochołowskie"
     ],
@@ -99,9 +130,17 @@
       "domki z sauną dzianisz",
       "domki na wyłączność tatry"
     ],
+    "verifiedFacts": [
+      "Obiekt: Cicha Przystań Dzianisz — domki na wyłączność z ruską banią i sauną",
+      "Adres: Dzianisz, ul. Dworska",
+      "Widok z tarasu na Giewont",
+      "Tatrzański Park Narodowy w odległości ok. 6 km, blisko Term Chochołowskich"
+    ],
     "githubRepo": "foliowiecsztywnygit/dwa-domki-dzianisz",
     "destinationFolder": "src/content/blog",
-    "cronSchedule": "0 9 * * 1",
+    "publishMode": "direct",
+    "enableWebSearch": true,
+    "cronSchedule": "0 11 * * 2",
     "deployWebhookUrl": "http://51.68.130.22:8000/api/v1/deploy?uuid=b1oo3o7v43xkjw8c6tgq9ool&force=false"
   },
   {
@@ -122,21 +161,29 @@
       "willa bielik karpacz",
       "pensjonat blisko szlaków karkonosze"
     ],
+    "verifiedFacts": [
+      "Obiekt: Willa Bielik — pensjonat z pokojami u podnóża Karkonoszy",
+      "Adres: Karpacz, ul. Sarnia 5",
+      "Skocznia Orlinek ok. 1,3 km, Kolejka na Kopę ok. 2 km",
+      "Blisko szlaków Karkonoskiego Parku Narodowego prowadzących m.in. na Śnieżkę"
+    ],
     "githubRepo": "foliowiecsztywnygit/willa-bielik",
     "destinationFolder": "src/content/blog",
-    "cronSchedule": "0 10 * * 1",
+    "publishMode": "direct",
+    "enableWebSearch": true,
+    "cronSchedule": "0 10 * * 4",
     "deployWebhookUrl": "http://51.68.130.22:8000/api/v1/deploy?uuid=qvan83f0mtpw4mwrrcnepwmk&force=false"
   },
   {
     "clientId": "brosystems",
     "clientName": "BROSYSTEMS - Krzysztof Żebrowski",
     "clientType": "Twórca stron www i systemów rezerwacji dla obiektów noclegowych (B2B)",
-    "location": "Polska (szczególnie Podhale, Zakopane, Szczyrk)",
+    "location": "Polska (szczególnie Podhale, Zakopane, Szczyrk, Karkonosze, Pieniny, Bieszczady)",
     "attractionsList": [
       "Rezerwacje bezpośrednie bez prowizji",
       "Integracje z Hotres i Roomadmin",
-      "Nowoczesny design zoptymalizowany pod konwersję",
-      "Lokalne SEO dla pensjonatów",
+      "Szybkie, dedykowane strony WWW zoptymalizowane pod SEO i konwersję",
+      "Lokalne SEO dla pensjonatów i domków",
       "Niezależność od OTA (Booking, Airbnb)"
     ],
     "keywords": [
@@ -146,11 +193,19 @@
       "rezerwacje bezpośrednie",
       "system rezerwacji na stronę",
       "jak uniezależnić się od booking",
-      "seo lokalne zakopane"
+      "seo lokalne pensjonat"
+    ],
+    "sitePages": [
+      { "path": "/oferta", "label": "Oferta stron WWW i systemów rezerwacji BROSYSTEMS" },
+      { "path": "/realizacje", "label": "Realizacje stron dla obiektów noclegowych" },
+      { "path": "/kontakt", "label": "Kontakt i bezpłatna konsultacja" }
     ],
     "githubRepo": "foliowiecsztywnygit/BROSYSTEMS-LANDING",
     "destinationFolder": "src/content/blog",
-    "cronSchedule": "0 9 * * *",
+    "publishMode": "pr",
+    "enableWebSearch": true,
+    "topicsFile": "config/topics/brosystems.json",
+    "cronSchedule": "0 9 * * 2,5",
     "deployWebhookUrl": "http://51.68.130.22:8000/api/v1/deploy?uuid=x109wxyuyqzts63p784w6za2&force=false"
   },
   {
@@ -171,9 +226,16 @@
       "agroturystyka bieszczady",
       "zamek bieszczady"
     ],
+    "verifiedFacts": [
+      "Obiekt: Zamek Bieszczady — pokoje gościnne i domki nad rzeką",
+      "Ok. 8 km od Bieszczadzkiego Parku Narodowego i 15 km od Zapory Wodnej w Solinie",
+      "W regionie kursuje Bieszczadzka Kolej Leśna; strumyk/rzeka bezpośrednio przy obiekcie"
+    ],
     "githubRepo": "foliowiecsztywnygit/zamek",
     "destinationFolder": "src/content/blog",
-    "cronSchedule": "0 10 * * 2",
+    "publishMode": "direct",
+    "enableWebSearch": true,
+    "cronSchedule": "0 10 * * 3",
     "deployWebhookUrl": "http://51.68.130.22:8000/api/v1/deploy?uuid=hnnzx6tx9tqr8s6omels1xpt&force=false"
   },
   {
@@ -199,9 +261,19 @@
       "domek na wyłączność Krościenko nad Dunajcem",
       "workation Pieniny szybki internet"
     ],
+    "verifiedFacts": [
+      "Obiekt: Młynówka — Domek przy Młynie, całoroczny drewniany domek 70 m² w stylu nowoczesnej stodoły na wyłączność",
+      "Adres: Krościenko nad Dunajcem, ul. Grotowskiego 14, Pieniny",
+      "Ponad 1 ha prywatnego ogrodu, zabytkowy drewniany młyn wodny, prywatna młynówka z potokiem i stawem na posesji",
+      "Bezpośrednio spod domku prowadzi żółty szlak na Trzy Korony, Sokolicę i Zamkową Górę (Pieniński Park Narodowy)",
+      "Odbiór busem na spływ Przełomem Dunajca odbywa się spod samej bramy domku",
+      "Rynek w Krościenku nad Dunajcem oddalony o ok. 600 m (10 min pieszo); do Szczawnicy i Drogi Pienińskiej ok. 5 km"
+    ],
     "githubRepo": "foliowiecsztywnygit/mlynowka-domek-przy-mlynie",
     "destinationFolder": "src/content/blog",
-    "cronSchedule": "0 9 * * 3",
+    "publishMode": "direct",
+    "enableWebSearch": true,
+    "cronSchedule": "0 12 * * 3",
     "deployWebhookUrl": "http://51.68.130.22:8000/api/v1/deploy?uuid=ghcpv0y9nxztqx1e86cytnhe&force=false"
   }
 ]
