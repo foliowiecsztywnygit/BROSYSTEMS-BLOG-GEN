@@ -232,6 +232,13 @@ export async function fetchExistingArticles(client: ClientConfig): Promise<Exist
       console.log(`[GitHub] Folder ${folder} does not exist yet in ${client.githubRepo}.`);
       return [];
     }
+    if (status === 401 || status === 403) {
+      throw new Error(
+        `GitHub authentication/permission error (HTTP ${status}) on ${client.githubRepo}: ${
+          err?.response?.data?.message || err?.message
+        }. Aborting BEFORE OpenAI call to avoid wasting API credits.`
+      );
+    }
     console.warn(`[GitHub] Failed to fetch existing posts from ${client.githubRepo}: ${err?.message || err}`);
     return [];
   }

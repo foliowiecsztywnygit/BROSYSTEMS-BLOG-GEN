@@ -101,10 +101,14 @@ async function executeClientPipeline(client: ClientConfig, logPrefix: string): P
       if (process.env.COOLIFY_API_TOKEN) {
         headers['Authorization'] = `Bearer ${process.env.COOLIFY_API_TOKEN}`;
       }
-      await axios.get(client.deployWebhookUrl, {
-        headers,
-        timeout: WEBHOOK_TIMEOUT_MS,
-      });
+      await axios.post(
+        client.deployWebhookUrl,
+        {},
+        {
+          headers,
+          timeout: WEBHOOK_TIMEOUT_MS,
+        }
+      );
       console.log(`${logPrefix} Redeploy triggered successfully.`);
     } catch (webhookErr: any) {
       const msg = formatError(webhookErr);
@@ -166,13 +170,12 @@ export async function runClientJob(
       details.forEach((d) => console.error(`${logPrefix}   - ${d}`));
     }
 
-    const willRetry = !isRetry && Boolean(onScheduleRetry);
+    const isNonRetryableAuthOrQuota =
+      /401|403|bad credentials|insufficient_quota|invalid_api_key/i.test(errorMessage);
+    const willRetry = !isRetry && !isNonRetryableAuthOrQuota && Boolean(onScheduleRetry);
 
     // Always notify on final failures, and also immediately on auth/quota/quality-gate issues
-    const isCriticalImmediate =
-      isQualityFailure ||
-      /401|403|insufficient_quota|invalid_api_key/i.test(errorMessage) ||
-      !willRetry;
+    const isCriticalImmediate = isQualityFailure || isNonRetryableAuthOrQuota || !willRetry;
 
     if (isCriticalImmediate) {
       await sendErrorAlert({
