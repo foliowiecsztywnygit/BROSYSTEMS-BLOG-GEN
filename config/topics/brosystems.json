@@ -1,0 +1,516 @@
+[
+  {
+    "id": "b2b-google-free-booking-links",
+    "pillar": "widocznosc-google",
+    "category": "Marketing obiektów",
+    "primaryKeyword": "Google Free Booking Links dla pensjonatu",
+    "secondaryKeywords": [
+      "darmowe linki rezerwacyjne Google",
+      "rezerwacje z Map Google bez prowizji",
+      "Google Hotel Center obiekty noclegowe"
+    ],
+    "searchIntent": "howto",
+    "format": "poradnik-wdrozeniowy",
+    "titleIdea": "Google Free Booking Links — jak podpiąć własną stronę noclegową do Map Google bez prowizji",
+    "targetAngle": "Wyjaśnij czym są darmowe linki rezerwacyjne w Google (poniżej płatnych reklam OTA), jakie systemy rezerwacji (np. Hotres, Roomadmin, BedBooking, IdoBooking) są partnerami łączności Google, jak wygląda konfiguracja krok po kroku i dlaczego to najprostszy sposób na przechwycenie gościa szukającego nazwy obiektu w Mapach.",
+    "minWords": 1200,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-ile-kosztuje-strona-pensjonatu",
+    "pillar": "strona-www",
+    "category": "Porady biznesowe",
+    "primaryKeyword": "ile kosztuje strona internetowa dla pensjonatu",
+    "secondaryKeywords": [
+      "cena strony www dla hotelu i domków",
+      "strona internetowa dla obiektu noclegowego koszt",
+      "utrzymanie strony pensjonatu"
+    ],
+    "searchIntent": "commercial",
+    "format": "przewodnik-decyzyjny",
+    "titleIdea": "Ile kosztuje strona internetowa dla pensjonatu lub domków w 2026? Realne widełki i ukryte koszty",
+    "targetAngle": "Uczciwe rozbicie kosztów: kreator (Wix/WebWave), szablon WordPress, dedykowana strona (np. Astro/React) + koszty stałe (domena, hosting, SSL, silnik rezerwacji, zdjęcia). Pokaż dokładnie za co właściciel płaci i kiedy najtańsza oferta okazuje się najdroższa.",
+    "minWords": 1300,
+    "requiresSimulation": true
+  },
+  {
+    "id": "b2b-porownanie-systemow-rezerwacji-pl",
+    "pillar": "systemy-rezerwacji",
+    "category": "Technologia",
+    "primaryKeyword": "system rezerwacji na stronę pensjonatu porównanie",
+    "secondaryKeywords": [
+      "Hotres vs Roomadmin",
+      "BedBooking vs IdoBooking",
+      "silnik rezerwacji online dla domków"
+    ],
+    "searchIntent": "comparison",
+    "format": "porownanie",
+    "titleIdea": "Hotres, Roomadmin, BedBooking czy IdoBooking — porównanie systemów rezerwacji dla obiektów 5–30 pokoi",
+    "targetAngle": "Rzeczowe porównanie najpopularniejszych w Polsce silników rezerwacji i channel managerów: model rozliczenia (abonament vs prowizja), integracja z Booking/Airbnb/Google, płatności online, prostota obsługi na telefonie, dla jakiego typu obiektu który system ma sens. Zweryfikuj aktualne cenniki przez web search — nie zmyślaj kwot.",
+    "minWords": 1350,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-ical-vs-channel-manager",
+    "pillar": "systemy-rezerwacji",
+    "category": "Technologia",
+    "primaryKeyword": "synchronizacja kalendarzy iCal vs channel manager",
+    "secondaryKeywords": [
+      "jak uniknąć overbookingu Booking Airbnb",
+      "synchronizacja kalendarza rezerwacji na stronie",
+      "channel manager dla małego obiektu"
+    ],
+    "searchIntent": "comparison",
+    "format": "porownanie",
+    "titleIdea": "iCal czy pełny Channel Manager — jak zsynchronizować Booking, Airbnb i własną stronę bez overbookingu",
+    "targetAngle": "Technicznie precyzyjne, ale przystępne wyjaśnienie różnicy między synchronizacją przez pliki iCal (opóźnienia, brak synchronizacji cen i restrykcji) a pełnym połączeniem API przez Channel Manager. Kiedy 1–2 domkom wystarczy iCal, a od ilu pokoi brak API generuje realne ryzyko podwójnej rezerwacji w szczycie sezonu.",
+    "minWords": 1200,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-platnosci-online-strona-noclegowa",
+    "pillar": "systemy-rezerwacji",
+    "category": "Technologia",
+    "primaryKeyword": "płatności online na stronie obiektu noclegowego",
+    "secondaryKeywords": [
+      "Przelewy24 PayU Stripe noclegi",
+      "automatyczne zaliczki rezerwacja online",
+      "BLIK na stronie pensjonatu"
+    ],
+    "searchIntent": "howto",
+    "format": "poradnik-wdrozeniowy",
+    "titleIdea": "Przelewy24, PayU, Tpay czy Stripe — jak podpiąć płatności online i BLIK do rezerwacji na własnej stronie",
+    "targetAngle": "Porównanie bramek płatniczych popularnych w Polsce dla branży noclegowej: prowizje, wymagane dokumenty (regulamin, polityka prywatności, dane firmy), jak działa automatyczne pobieranie zaliczki i dlaczego sam numer konta do przelewu tradycyjnego obniża domykane rezerwacje.",
+    "minWords": 1200,
+    "requiresSimulation": true
+  },
+  {
+    "id": "b2b-kreator-wordpress-vs-dedykowana-strona",
+    "pillar": "strona-www",
+    "category": "Technologia",
+    "primaryKeyword": "WordPress czy dedykowana strona dla pensjonatu",
+    "secondaryKeywords": [
+      "Wix dla hotelu wady i zalety",
+      "szybka strona internetowa dla domków",
+      "jaką technologię wybrać na stronę obiektu"
+    ],
+    "searchIntent": "comparison",
+    "format": "porownanie",
+    "titleIdea": "Kreator (Wix), WordPress czy lekka strona dedykowana — co wybrać dla obiektu noclegowego",
+    "targetAngle": "Uczciwe porównanie 3 podejść pod kątem Core Web Vitals, SEO lokalnego, bezpieczeństwa, kosztów utrzymania i wygody aktualizacji cennika/galerii. Pokaż wyraźnie, kiedy WordPress lub kreator są OK, a kiedy blokują widoczność i szybkość na telefonach.",
+    "minWords": 1250,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-lokalne-seo-schema-lodgingbusiness",
+    "pillar": "seo-lokalne",
+    "category": "Marketing obiektów",
+    "primaryKeyword": "SEO lokalne dla pensjonatu i domków",
+    "secondaryKeywords": [
+      "pozycjonowanie strony obiektu noclegowego",
+      "Schema.org LodgingBusiness Hotel",
+      "struktura strony noclegowej pod Google"
+    ],
+    "searchIntent": "howto",
+    "format": "poradnik-wdrozeniowy",
+    "titleIdea": "Lokalne SEO dla pensjonatów i domków — architektura podstron, frazy regionalne i Schema.org",
+    "targetAngle": "Konkretny przewodnik techniczno-merytoryczny: jak ułożyć podstrony (pokoje/domki, cennik, lokalizacja i atrakcje, pakiety sezonowe), jak pisać title/H1 bez upychania fraz, czym są dane strukturalne LodgingBusiness/FAQPage i jak spiąć stronę z Profilem Firmy w Google.",
+    "minWords": 1350,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-billboard-effect-przejmowanie-gosci",
+    "pillar": "rezerwacje-bezposrednie",
+    "category": "Zarabianie na wynajmie",
+    "primaryKeyword": "Billboard Effect w hotelarstwie i noclegach",
+    "secondaryKeywords": [
+      "jak przejąć gościa z Booking na własną stronę",
+      "rezerwacje bezpośrednie z Google",
+      "parytet cenowy Booking własna strona"
+    ],
+    "searchIntent": "informational",
+    "format": "przewodnik-decyzyjny",
+    "titleIdea": "Billboard Effect: gość znajduje Cię na Bookingu i wpisuje nazwę obiektu w Google — co musi zobaczyć na Twojej stronie",
+    "targetAngle": "Wyjaśnij mechanizm Billboard Effect, aktualne zasady dotyczące klauzul parytetu cenowego w UE (DMA / Booking.com jako gatekeeper — zweryfikuj aktualny stan prawny przez web search!), oraz 6 konkretnych elementów, które decydują, czy gość zarezerwuje bezpośrednio zamiast wrócić na portal.",
+    "minWords": 1250,
+    "requiresSimulation": true
+  },
+  {
+    "id": "b2b-zaliczka-zadatek-anulacja-regulamin",
+    "pillar": "prawo-i-finanse",
+    "category": "Prawo i formalności",
+    "primaryKeyword": "zadatek czy zaliczka w obiekcie noclegowym",
+    "secondaryKeywords": [
+      "polityka anulacji rezerwacji pensjonat",
+      "regulamin rezerwacji online noclegi",
+      "prawo odstąpienia od umowy usługi hotelarskie"
+    ],
+    "searchIntent": "informational",
+    "format": "faq-eksperckie",
+    "titleIdea": "Zadatek czy zaliczka, polityka anulacji i brak 14-dniowego zwrotu — jak mądrze ułożyć regulamin rezerwacji online",
+    "targetAngle": "Praktyczne różnice prawne między zadatkiem (art. 394 KC) a zaliczką, wyjątek z art. 38 pkt 12 ustawy o prawach konsumenta (dlaczego przy usługach zakwaterowania z oznaczoną datą nie ma 14-dniowego prawa odstąpienia), opłata miejscowa/uzdrowiskowa i jasna komunikacja zasad w koszyku rezerwacji. Zweryfikuj przepisy przez web search i dodaj zastrzeżenie, że artykuł ma charakter informacyjny.",
+    "minWords": 1200,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-ux-mobilny-strona-noclegowa",
+    "pillar": "strona-www",
+    "category": "Technologia",
+    "primaryKeyword": "strona mobilna pensjonatu błędy UX",
+    "secondaryKeywords": [
+      "rezerwacje noclegów na telefonie",
+      "dlaczego strona pensjonatu nie sprzedaje",
+      "poprawa konwersji strony noclegowej"
+    ],
+    "searchIntent": "howto",
+    "format": "checklista-techniczna",
+    "titleIdea": "Dlaczego gość na telefonie ucieka ze strony pensjonatu z powrotem na Booking — 9 błędów UX i jak je naprawić",
+    "targetAngle": "Konkretna checklista UX na smartfonie: ukryty przycisk Rezerwuj, nieczytelny cennik w PDF, za duże zdjęcia ładujące się 6 sekund w słabym zasięgu w górach, formularz zamiast kalendarza z ceną, brak klikalnego numeru telefonu i mapy dojazdu.",
+    "minWords": 1200,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-kalkulacja-prowizji-ota-vs-wlasna-strona",
+    "pillar": "rezerwacje-bezposrednie",
+    "category": "Zarabianie na wynajmie",
+    "primaryKeyword": "ile wynosi prowizja Booking i Airbnb dla właściciela",
+    "secondaryKeywords": [
+      "kalkulacja prowizji Booking.com",
+      "koszt pośredników noclegi",
+      "rezerwacje bezpośrednie opłacalność"
+    ],
+    "searchIntent": "informational",
+    "format": "kalkulacja-modelowa",
+    "titleIdea": "Prowizje Booking.com i Airbnb w praktyce — modelowa kalkulacja dla 3 wielkości obiektu noclegowego",
+    "targetAngle": "Uczciwa symulacja na jawnych założeniach (nie udawaj badań rynkowych!): standardowa prowizja Booking (~15% + programy Genius/Preferowany/płatności), model prowizji Airbnb (host-only vs split-fee — zweryfikuj aktualne zasady przez web search) vs koszt własnej strony + silnika rezerwacji + reklam. Pokaż 3 scenariusze: 2 domki, 10 pokoi, 25 pokoi.",
+    "minWords": 1250,
+    "requiresSimulation": true
+  },
+  {
+    "id": "b2b-self-checkin-zamki-kodowe",
+    "pillar": "automatyzacja",
+    "category": "Technologia",
+    "primaryKeyword": "self check-in i zamki kodowe dla domków i pensjonatu",
+    "secondaryKeywords": [
+      "zamek na kod z integracją Booking",
+      "TTLock Tedee Nuki w najmie krótkoterminowym",
+      "bezobsługowe zameldowanie obiekt noclegowy"
+    ],
+    "searchIntent": "commercial",
+    "format": "przewodnik-decyzyjny",
+    "titleIdea": "Self check-in i zamki kodowe w domkach i pensjonacie — jakie rozwiązania działają i ile kosztuje wdrożenie",
+    "targetAngle": "Przegląd realnych rozwiązań (sejf na klucze vs zamki z generowaniem kodów czasowych jak TTLock, Tedee, Nuki, igloohome), integracja z PMS/channel managerem (automatyczne wysyłanie kodu po opłaceniu pobytu), ograniczenia (zasilanie bateryjne zimą na mrozie, drzwi zewnętrzne) i realne koszty zakupu.",
+    "minWords": 1250,
+    "requiresSimulation": true
+  },
+  {
+    "id": "b2b-core-web-vitals-szybkosc-strony",
+    "pillar": "seo-lokalne",
+    "category": "Technologia",
+    "primaryKeyword": "szybkość strony internetowej obiektu noclegowego Core Web Vitals",
+    "secondaryKeywords": [
+      "optymalizacja zdjęć WebP AVIF strona hotelu",
+      "LCP CLS PageSpeed pensjonat",
+      "wolna strona noclegowa SEO"
+    ],
+    "searchIntent": "howto",
+    "format": "checklista-techniczna",
+    "titleIdea": "Ciężkie zdjęcia i wolny widget rezerwacji — jak Core Web Vitals wpływają na pozycje strony obiektu noclegowego",
+    "targetAngle": "Jak przetestować stronę w PageSpeed Insights i Google Search Console, co najczęściej zabija LCP i INP na stronach noclegowych (surowe pliki JPG 5 MB, wideo w tle w hero, ciężkie skrypty widgetów i map), jak to naprawić (WebP/AVIF, lazy loading, ładowanie widgetu na interakcję).",
+    "minWords": 1200,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-profil-firmy-google-kompletny-przewodnik",
+    "pillar": "widocznosc-google",
+    "category": "Marketing obiektów",
+    "primaryKeyword": "Profil Firmy w Google dla obiektu noclegowego",
+    "secondaryKeywords": [
+      "Google Business Profile pensjonat hotel",
+      "Google Moja Firma dla noclegów",
+      "kategorie i atrybuty wizytówki Google noclegi"
+    ],
+    "searchIntent": "howto",
+    "format": "poradnik-wdrozeniowy",
+    "titleIdea": "Profil Firmy w Google (dawniej Google Moja Firma) dla obiektów noclegowych — kompletny przewodnik techniczny",
+    "targetAngle": "JEDEN definitywny poradnik (pillar) dla obiektów noclegowych: specyfika kategorii hotelarskich (dlaczego obiekty noclegowe nie mają klasycznych postów ofertowych jak restauracje, za to mają atrybuty, ceny z Google Hotel, udogodnienia, godziny meldunku), dobór kategorii głównej i dodatkowych, zdjęcia, link z UTM i weryfikacja wizytówki.",
+    "minWords": 1400,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-karta-pokoju-domku-konwersja",
+    "pillar": "strona-www",
+    "category": "Porady biznesowe",
+    "primaryKeyword": "jak opisać pokoje i domki na stronie internetowej",
+    "secondaryKeywords": [
+      "karta pokoju na stronie pensjonatu",
+      "co powinno być na stronie obiektu noclegowego",
+      "opisy apartamentów pod rezerwacje"
+    ],
+    "searchIntent": "howto",
+    "format": "checklista-techniczna",
+    "titleIdea": "Jak zaprojektować kartę pokoju lub domku na stronie WWW, żeby gość rezerwował bez 10 telefonów z pytaniami",
+    "targetAngle": "Konkretna anatomia podstrony pokoju/domku: układ łóżek (nie tylko 'do 6 osób'), realny metraż, wyposażenie kuchni i łazienki, informacja o parkingu/zwierzętach/kominku/balii, widoczny cennik lub kalendarz i jasna ścieżka do rezerwacji.",
+    "minWords": 1150,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-revenue-management-dynamiczne-ceny",
+    "pillar": "rezerwacje-bezposrednie",
+    "category": "Zarabianie na wynajmie",
+    "primaryKeyword": "dynamiczne ceny w pensjonacie i domkach",
+    "secondaryKeywords": [
+      "polityka cenowa obiektu noclegowego",
+      "minimalna długość pobytu min-stay",
+      "jak ustalić cennik domków w górach"
+    ],
+    "searchIntent": "howto",
+    "format": "przewodnik-decyzyjny",
+    "titleIdea": "Polityka cenowa i dynamiczne stawki w małym obiekcie noclegowym — kiedy sztywny cennik obniża przychód",
+    "targetAngle": "Praktyczny revenue management bez korporacyjnego żargonu: różnicowanie cen weekend vs środek tygodnia, reguły minimalnej długości pobytu (min-stay) na święta i ferie, zarządzanie lukami 1–2-dniowymi (orphan nights) i proste narzędzia wspierające wycenę.",
+    "minWords": 1200,
+    "requiresSimulation": true
+  },
+  {
+    "id": "b2b-automatyzacja-komunikacji-z-goscmi",
+    "pillar": "automatyzacja",
+    "category": "Technologia",
+    "primaryKeyword": "automatyzacja komunikacji z gośćmi pensjonat",
+    "secondaryKeywords": [
+      "automatyczne maile i SMS przed przyjazdem",
+      "instrukcja zameldowania dla gości",
+      "jak zaoszczędzić czas w obsłudze rezerwacji"
+    ],
+    "searchIntent": "howto",
+    "format": "poradnik-wdrozeniowy",
+    "titleIdea": "5 automatycznych wiadomości do gości, które skracają obsługę rezerwacji i zwiększają liczbę opinii",
+    "targetAngle": "Gotowa sekwencja 5 komunikatów (potwierdzenie + link do płatności, przypomnienie 48h przed przyjazdem z pinezką i instrukcją parkowania, szybki check-in po pierwszej nocy, instrukcja wymeldowania, prośba o opinię 24h po wyjeździe) wraz z narzędziami do ich ustawienia.",
+    "minWords": 1200,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-opinie-google-proces-zbierania",
+    "pillar": "widocznosc-google",
+    "category": "Marketing obiektów",
+    "primaryKeyword": "jak zbierać opinie Google w obiekcie noclegowym",
+    "secondaryKeywords": [
+      "link do opinii Google kod QR",
+      "jak odpowiadać na negatywne opinie hotel",
+      "opinie gości a pozycjonowanie lokalne"
+    ],
+    "searchIntent": "howto",
+    "format": "poradnik-wdrozeniowy",
+    "titleIdea": "Jak zbierać opinie w Google od gości obiektu noclegowego i profesjonalnie odpowiadać na trudne recenzje",
+    "targetAngle": "Praktyczny proces: generowanie bezpośredniego linku do recenzji i kodu QR, moment wysłania prośby (SMS/mail po wymeldowaniu), dlaczego nigdy nie kupować opinii (filtry Google i kary UOKiK) oraz gotowy schemat odpowiedzi na niesprawiedliwą lub słuszną reklamację.",
+    "minWords": 1150,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-vouchery-pobytowe-online",
+    "pillar": "rezerwacje-bezposrednie",
+    "category": "Zarabianie na wynajmie",
+    "primaryKeyword": "vouchery pobytowe na stronie obiektu noclegowego",
+    "secondaryKeywords": [
+      "sprzedaż bonów podarunkowych hotel pensjonat",
+      "voucher na pobyt w górach jak sprzedawać",
+      "gotówka poza sezonem noclegi"
+    ],
+    "searchIntent": "howto",
+    "format": "poradnik-wdrozeniowy",
+    "titleIdea": "Vouchery pobytowe online na stronie obiektu — jak sprzedawać pobyty prezentowe i poprawić płynność poza sezonem",
+    "targetAngle": "Jak wdrożyć automatyczną sprzedaż voucherów PDF (kwotowych vs pakietowych), kluczowe terminy (Mikołajki, Boże Narodzenie, Walentynki, Dzień Matki), zasady ważności i rozliczenia podatkowego (bony SPV vs MPV — sprawdź przepisy przez web search).",
+    "minWords": 1150,
+    "requiresSimulation": true,
+    "seasonalMonths": [10, 11, 1, 4]
+  },
+  {
+    "id": "b2b-ga4-sledzenie-konwersji-rezerwacji",
+    "pillar": "seo-lokalne",
+    "category": "Technologia",
+    "primaryKeyword": "Google Analytics 4 śledzenie rezerwacji hotel pensjonat",
+    "secondaryKeywords": [
+      "cross-domain tracking silnik rezerwacji",
+      "mierzenie konwersji na stronie noclegowej",
+      "Google Search Console dla obiektu noclegowego"
+    ],
+    "searchIntent": "howto",
+    "format": "poradnik-wdrozeniowy",
+    "titleIdea": "Google Analytics 4 i śledzenie rezerwacji — skąd naprawdę przychodzą Twoi goście (i jak nie zgubić źródła na widgetcie)",
+    "targetAngle": "Najczęstszy błąd analityczny obiektów noclegowych: przekierowanie na zewnętrzną domenę silnika rezerwacji bez cross-domain tracking (wszystkie rezerwacje wpadają jako Referral/Direct). Pokaż co mierzyć: kliknięcia telefonu, rozpoczęcie rezerwacji, opłacone rezerwacje i raporty z Google Search Console.",
+    "minWords": 1200,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-google-ads-dla-pensjonatu",
+    "pillar": "widocznosc-google",
+    "category": "Marketing obiektów",
+    "primaryKeyword": "Google Ads dla pensjonatu i domków",
+    "secondaryKeywords": [
+      "reklama w Google dla obiektu noclegowego",
+      "kampania brandowa hotel vs Booking",
+      "ile kosztuje reklama Google Ads noclegi"
+    ],
+    "searchIntent": "commercial",
+    "format": "przewodnik-decyzyjny",
+    "titleIdea": "Google Ads dla pensjonatu i domków — kiedy kampania na własną nazwę i region zarabia, a kiedy przepala budżet",
+    "targetAngle": "Różnica między tanią kampanią obronną na nazwę obiektu (gdy Booking wykupuje reklamy na Twoją markę) a drogimi frazami ogólnymi ('noclegi Zakopane'). Kiedy najpierw poprawić stronę i konwersję, zanim wyda się złotówkę na kliknięcia.",
+    "minWords": 1200,
+    "requiresSimulation": true
+  },
+  {
+    "id": "b2b-zdjecia-obiektu-pod-strone-i-seo",
+    "pillar": "strona-www",
+    "category": "Marketing obiektów",
+    "primaryKeyword": "zdjęcia obiektu noclegowego na stronę internetową",
+    "secondaryKeywords": [
+      "fotografia wnętrz pensjonat domki",
+      "jak przygotować zdjęcia pod SEO opisy ALT",
+      "format WebP AVIF galeria na stronie"
+    ],
+    "searchIntent": "howto",
+    "format": "checklista-techniczna",
+    "titleIdea": "Zdjęcia obiektu noclegowego pod stronę WWW i Google — lista ujęć, przygotowanie pokoi i techniczne SEO grafiki",
+    "targetAngle": "Checklista niezbędnych kadrów (zewnątrz w 2 porach roku, każdy typ pokoju, łazienka, kuchnia, widok z okna, parking, wejście), najczęstsze błędy niszczące zaufanie (przesadzony szeroki kąt, brak łazienki) oraz techniczne przygotowanie plików (nazwy plików, atrybuty ALT, kompresja WebP/AVIF).",
+    "minWords": 1150,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-strona-wielojezyczna-seo-hreflang",
+    "pillar": "seo-lokalne",
+    "category": "Technologia",
+    "primaryKeyword": "wielojęzyczna strona obiektu noclegowego SEO",
+    "secondaryKeywords": [
+      "strona pensjonatu po angielsku niemiecku czesku",
+      "hreflang i tłumaczenie strony hotelu",
+      "goście zagraniczni w polskich górach"
+    ],
+    "searchIntent": "informational",
+    "format": "przewodnik-decyzyjny",
+    "titleIdea": "Wielojęzyczna strona pensjonatu lub domków (EN, DE, CS, SK) — kiedy ma sens i dlaczego wtyczka Google Translate psuje SEO",
+    "targetAngle": "Które rynki zagraniczne realnie przyjeżdżają w polskie góry (Czesi, Słowacy, Niemcy, turyści z Bliskiego Wschodu na Podhalu), dlaczego automatyczny widget tłumaczący nie indeksuje się w Google, jak zrobić poprawne wersje językowe z osobnymi URL-ami, tagami hreflang i przetłumaczonym silnikiem rezerwacji.",
+    "minWords": 1200,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-podstrony-pakietow-sezonowych-seo",
+    "pillar": "seo-lokalne",
+    "category": "Sezon i strategia",
+    "primaryKeyword": "pakiety pobytowe na stronie obiektu noclegowego SEO",
+    "secondaryKeywords": [
+      "jak sprzedawać Sylwestra i ferie na własnej stronie",
+      "podstrony ofertowe majówka Wielkanoc",
+      "sezonowe SEO w turystyce"
+    ],
+    "searchIntent": "howto",
+    "format": "poradnik-wdrozeniowy",
+    "titleIdea": "Jak tworzyć podstrony pakietów sezonowych (Sylwester, ferie, majówka), żeby rankowały w Google każdego roku",
+    "targetAngle": "Błąd #1: usuwanie podstrony /sylwester-2025 po Nowym Roku i budowanie nowego URL-a od zera. Pokaż jak prowadzić stałe evergreen URL-e (/pakiety/sylwester, /pakiety/ferie-zimowe), kiedy je aktualizować (3–4 miesiące wcześniej), co zawrzeć w ofercie i jak linkować ze strony głównej.",
+    "minWords": 1200,
+    "requiresSimulation": false,
+    "seasonalMonths": [2, 3, 8, 9, 10]
+  },
+  {
+    "id": "b2b-abonament-vs-prowizja-silnik-rezerwacji",
+    "pillar": "systemy-rezerwacji",
+    "category": "Zarabianie na wynajmie",
+    "primaryKeyword": "system rezerwacji abonament czy prowizja",
+    "secondaryKeywords": [
+      "ile kosztuje silnik rezerwacji na stronę",
+      "próg opłacalności abonamentu booking engine",
+      "tani system rezerwacji dla domków"
+    ],
+    "searchIntent": "comparison",
+    "format": "kalkulacja-modelowa",
+    "titleIdea": "System rezerwacji na abonament czy na prowizję — policz próg opłacalności dla swojego obiektu",
+    "targetAngle": "Prosta matematyka na jawnych założeniach: stały abonament miesięczny vs niska prowizja % od rezerwacji bezpośredniej (np. 1–3%). Pokaż dokładny miesięczny obrót, powyżej którego abonament wygrywa, oraz ukryte pozycje w cennikach (SMS, integracje, dodatkowe pokoje, wsparcie).",
+    "minWords": 1150,
+    "requiresSimulation": true
+  },
+  {
+    "id": "b2b-martwy-sezon-strategie-wlasna-strona",
+    "pillar": "rezerwacje-bezposrednie",
+    "category": "Sezon i strategia",
+    "primaryKeyword": "jak przyciągnąć gości poza sezonem noclegi",
+    "secondaryKeywords": [
+      "obłożenie w marcu i listopadzie góry",
+      "workation w górach oferta dla obiektu",
+      "pobyty midweek i z psem w pensjonacie"
+    ],
+    "searchIntent": "informational",
+    "format": "przewodnik-decyzyjny",
+    "titleIdea": "Martwy sezon w górach (marzec, kwiecień, listopad) — 6 konkretnych ofert, które realnie sprzedają się na własnej stronie",
+    "targetAngle": "Bez pustych haseł: konkretne segmenty poza sezonem (pobyty 3=2 w tygodniu, workation z potwierdzoną prędkością światłowodu i biurkiem, oferty pet-friendly, pakiety z wejściem na termy/saunę, integracje małych firm 6–12 osób) i jak je pokazać na stronie.",
+    "minWords": 1200,
+    "requiresSimulation": false,
+    "seasonalMonths": [2, 3, 10, 11]
+  },
+  {
+    "id": "b2b-baza-stalych-gosci-email-sms",
+    "pillar": "rezerwacje-bezposrednie",
+    "category": "Marketing obiektów",
+    "primaryKeyword": "jak budować bazę stałych gości w pensjonacie",
+    "secondaryKeywords": [
+      "email marketing dla obiektów noclegowych",
+      "RODO zgoda marketingowa gość hotelowy",
+      "powracający goście rezerwacje bezpośrednie"
+    ],
+    "searchIntent": "howto",
+    "format": "poradnik-wdrozeniowy",
+    "titleIdea": "Jak zamienić jednorazowego gościa z Bookingu w powracającego klienta bezpośredniego (zgodnie z RODO)",
+    "targetAngle": "Dlaczego nie wolno spamować adresów proxy z Bookingu, jak legalnie zbierać zgodę marketingową przy zameldowaniu / Wi-Fi / na stronie, kod rabatowy na kolejny pobyt bezpośredni oraz 3–4 wysyłki w roku, które mają sens (otwarcie zapisów na ferie, majówkę, wakacje, Sylwestra).",
+    "minWords": 1200,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-podatki-najem-krotkoterminowy-ksef",
+    "pillar": "prawo-i-finanse",
+    "category": "Prawo i formalności",
+    "primaryKeyword": "podatki najem krótkoterminowy i obiekt noclegowy",
+    "secondaryKeywords": [
+      "VAT 8% usługi zakwaterowania",
+      "kasa fiskalna i faktury pensjonat",
+      "KSeF i DAC7 w wynajmie krótkoterminowym"
+    ],
+    "searchIntent": "informational",
+    "format": "faq-eksperckie",
+    "titleIdea": "Podatki, VAT 8%, DAC7 i KSeF w najmie krótkoterminowym — najważniejsze pytania właścicieli obiektów w 2026",
+    "targetAngle": "Zweryfikowane przez web search aktualne ramy podatkowe w Polsce (dyrektywa DAC7 i raportowanie przez Booking/Airbnb, stawka VAT 8% na zakwaterowanie, harmonogram KSeF 2026, kiedy najem prywatny a kiedy działalność gospodarcza). Jasne zastrzeżenie, żeby konkretny przypadek skonsultować z księgowym.",
+    "minWords": 1250,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-dyrektywa-omnibus-rodo-checklista-strony",
+    "pillar": "prawo-i-finanse",
+    "category": "Prawo i formalności",
+    "primaryKeyword": "checklista prawna strony internetowej pensjonatu",
+    "secondaryKeywords": [
+      "dyrektywa Omnibus noclegi obniżki cen",
+      "polityka prywatności i cookies strona obiektu",
+      "wymagane informacje na stronie hotelu"
+    ],
+    "searchIntent": "howto",
+    "format": "checklista-techniczna",
+    "titleIdea": "Checklista prawna strony obiektu noclegowego: regulamin, RODO, cookies i dyrektywa Omnibus przy promocjach",
+    "targetAngle": "Praktyczna lista 10 elementów, które musi mieć strona przyjmująca rezerwacje online: dane identyfikacyjne firmy/właściciela, regulamin świadczenia usług drogą elektroniczną, zasady informowania o najniższej cenie z 30 dni (Omnibus) przy rabatach, baner zgody cookies (Consent Mode v2), klauzula RODO przy formularzach.",
+    "minWords": 1150,
+    "requiresSimulation": false
+  },
+  {
+    "id": "b2b-audyt-strony-przed-sezonem",
+    "pillar": "strona-www",
+    "category": "Sezon i strategia",
+    "primaryKeyword": "audyt strony internetowej obiektu noclegowego",
+    "secondaryKeywords": [
+      "jak sprawdzić stronę pensjonatu przed sezonem",
+      "checklista strony www hotel domki",
+      "dlaczego brakuje rezerwacji ze strony"
+    ],
+    "searchIntent": "howto",
+    "format": "checklista-techniczna",
+    "titleIdea": "Audyt strony obiektu noclegowego przed sezonem — 15 punktów technicznych i sprzedażowych do sprawdzenia w 30 minut",
+    "targetAngle": "Praktyczna checklista krok po kroku do samodzielnego przejścia przez właściciela: test rezerwacji na telefonie, aktualność cennika i zdjęć sezonowych, szybkość ładowania, działanie formularza i linków, SSL, Google Search Console (błędy indeksacji), spójność cen z Bookingiem i link z Profilu Firmy w Google.",
+    "minWords": 1250,
+    "requiresSimulation": false,
+    "seasonalMonths": [4, 5, 10, 11]
+  }
+]

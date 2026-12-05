@@ -1,6 +1,13 @@
 import fs from 'fs/promises';
 import path from 'path';
 
+export type PublishMode = 'pr' | 'direct';
+
+export interface SitePageLink {
+  path: string;
+  label: string;
+}
+
 export interface ClientConfig {
   clientId: string;
   clientName: string;
@@ -12,9 +19,26 @@ export interface ClientConfig {
   destinationFolder: string;
   cronSchedule: string;
   deployWebhookUrl?: string;
+  publishMode?: PublishMode;
+  enableWebSearch?: boolean;
+  blogBasePath?: string;
+  sitePages?: SitePageLink[];
+  verifiedFacts?: string[];
+  topicsFile?: string;
 }
 
 const CONFIG_FILE_PATH = path.resolve(process.cwd(), 'config', 'clients.json');
+
+export function isB2BClient(client: ClientConfig): boolean {
+  return client.clientId === 'brosystems' || client.clientType.toLowerCase().includes('b2b');
+}
+
+export function getPublishMode(client: ClientConfig): PublishMode {
+  if (client.publishMode === 'pr' || client.publishMode === 'direct') {
+    return client.publishMode;
+  }
+  return isB2BClient(client) ? 'pr' : 'direct';
+}
 
 export async function loadClients(): Promise<ClientConfig[]> {
   try {
