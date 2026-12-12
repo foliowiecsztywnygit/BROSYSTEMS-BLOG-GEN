@@ -244,3 +244,18 @@ test('B2C topic selector picks grounded tourist intent rather than random halluc
   assert.ok(chosen.id.startsWith('mlynowka-domek-przy-mlynie-'));
   assert.ok(chosen.minWords >= 800);
 });
+
+test('Opening hook selector rotates across consecutive articles and formats autocomplete queries', async () => {
+  const { selectOpeningHook, formatAutocompleteBlock, OPENING_HOOKS } = await import('../src/autocomplete');
+  const seen = new Set<string>();
+  for (let i = 0; i < OPENING_HOOKS.length; i++) {
+    const hook = selectOpeningHook('brosystems', 'topic-a', i);
+    seen.add(hook.id);
+  }
+  assert.equal(seen.size, OPENING_HOOKS.length, 'Should rotate through all opening hooks without repeats');
+
+  const formatted = formatAutocompleteBlock(['jak zwiększyć rezerwacje bezpośrednie', 'channel manager cena']);
+  assert.ok(formatted.includes('- jak zwiększyć rezerwacje bezpośrednie'));
+  assert.ok(formatAutocompleteBlock([]).includes('brak dodatkowych zapytań'));
+});
+
