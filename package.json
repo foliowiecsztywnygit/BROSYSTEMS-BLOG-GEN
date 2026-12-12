@@ -1,12 +1,14 @@
 {
   "name": "ai-content-engine-turbo",
-  "version": "1.0.0",
-  "description": "AI Content Engine for auto-generating and publishing SEO articles.",
+  "version": "2.0.0",
+  "description": "BROSYSTEMS AI SEO Content Engine v2.0 for auto-generating and publishing high-intent SEO articles.",
   "main": "dist/index.js",
   "scripts": {
     "start": "node dist/index.js",
     "build": "tsc",
-    "dev": "ts-node src/index.ts"
+    "dev": "ts-node src/index.ts",
+    "dry-run": "ts-node src/dry-run.ts",
+    "test": "npm run build && node --test dist/tests/seo-engine.test.js"
   },
   "dependencies": {
     "axios": "^1.7.5",

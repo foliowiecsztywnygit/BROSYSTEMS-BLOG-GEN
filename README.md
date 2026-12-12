@@ -1,67 +1,48 @@
-# AI Content Engine Turbo
+# BROSYSTEMS AI SEO Content Engine v2.0
 
-Scentralizowany mikroserwis Node.js (TypeScript) do automatycznego generowania i publikowania zoptymalizowanych artykułów SEO na blogi klientów. Działa 24/7 w oparciu o harmonogram zadań (cron).
+Scentralizowany mikroserwis Node.js (TypeScript) do automatycznego planowania tematów pod SEO, generowania i publikowania artykułów na blogi klientów oraz bloga B2B BROSYSTEMS.
 
-## Funkcjonalności
+## Co nowego w v2.0
 
-- **Automatyzacja Cron:** Samodzielne generowanie treści w zdefiniowanych odstępach czasu.
-- **AI & Web Search:** Wykorzystuje model `gpt-4o` (OpenAI), który posiada szeroką wiedzę o trendach i sezonowości, dostarczając spersonalizowane treści.
-- **GitOps (GitHub API):** Bezpośrednia publikacja artykułów na GitHubie (jako pliki `.md` z poprawnym Frontmatter).
-- **Zarządzanie Historią:** Zapobiega duplikowaniu tytułów – pamięta ostatnio poruszane tematy.
+- **Dwuetapowy silnik SEO (Strateg → Pisarz → Quality Gate):**
+  1. **Synchronizacja z GitHubem (`data/repo-cache.json`)** — przed generacją pobiera realną listę opublikowanych wpisów `.md` z repozytorium klienta (z cache po SHA), dzięki czemu historia nigdy się nie rozjeżdża.
+  2. **Taksonomia SEO + polski stemmer** — 8 filarów (34 klastry) dla B2B i 8 dynamicznych filarów dla B2C, z rotacją formatów, stylów otwarcia (Opening Hook) i słów kluczowych klienta z `config/clients.json`.
+  3. **Darmowy Google Autocomplete (PL)** — pobiera realne polskie zapytania długiego ogona z 4-sekundowym timeoutem i bezpiecznym fallbackiem.
+  4. **Etap 1 — SEO Strateg (`gpt-4.1-mini`)** — tworzy strukturalny brief (tytuł bez kanibalizacji, primary/secondary keywords, plan H2, 1–3 prawdziwe linki wewnętrzne do istniejących artykułów).
+  5. **Etap 2 — Pisarz (`gpt-4.1`)** — pisze artykuł bez AI slopu, bez zmyślonych case studies i bez fikcyjnych wywiadów (wyłącznie uczciwe, modelowe kalkulacje i twarde dane).
+  6. **Etap 3 — Quality Gate** — ocenia artykuł (0–100), sprawdza długość, strukturę H2, brak slopu/HTML/placeholderów, podobieństwo tytułu do istniejących wpisów i poprawność `relatedSlugs`; w razie błędów zleca jedną ukierunkowaną poprawkę.
+- **Niezawodna publikacja i kolejka:**
+  - `SerializedJobQueue` z gwarancją `try/finally`, twardym timeoutem zadania (6 min), deduplikacją i odstępem 5 min między buildami Coolify.
+  - Jawne timeouty HTTP (OpenAI 120s, GitHub 25s, Coolify webhook 30s).
+  - Automatyczne rozwiązywanie kolizji slugów (koniec z błędami GitHub `HTTP 422`).
+  - Frontmatter zgodny z B2B i B2C (zawsze zapisuje zarówno `date` ISO i `updatedAt`, jak i `description` i `excerpt`).
+  - Brak szturmu po restarcie kontenera (auto-run przy starcie domyślnie wyłączony — włączany tylko przez `RUN_ON_STARTUP=true`).
 
-## Struktura Katalogów
-- `config/clients.json` - konfiguracja każdego klienta (wymaga zmapowania wolumenu).
-- `data/history.json` - plik bazodanowy historii tematów (wymaga zmapowania wolumenu dla persystencji).
+## Zmienne środowiskowe (Coolify)
 
-## Wdrożenie w Coolify (Docker)
+- `OPENAI_API_KEY` — klucz API OpenAI (wymagany).
+- `GITHUB_TOKEN` — Personal Access Token z uprawnieniami zapisu do repozytoriów klientów (wymagany).
+- `COOLIFY_API_TOKEN` — token Bearer do wywoływania webhooków redeploy w Coolify (zalecany).
+- `RUN_ON_STARTUP` — opcjonalnie `true`, aby po starcie kontenera dodać wszystkich klientów do kolejki (domyślnie `false`).
+- `ADMIN_TOKEN` — opcjonalny token Bearer zabezpieczający ręczny endpoint `POST /trigger/:clientId`.
+- `PORT` — port serwera HTTP (domyślnie `3000`).
 
-Ten mikroserwis jest w pełni zoptymalizowany pod kątem wdrożenia w [Coolify](https://coolify.io/).
+## Endpointy diagnostyczne
 
-### 1. Wymagane zmienne środowiskowe (Environment Variables)
+- `GET /health` (lub `GET /`) — `200 OK` dla health checku Coolify.
+- `GET /status` — JSON z czasem działania, stanem kolejki, ostatnim błędem/sukcesem, ostatnim slugiem, wynikiem Quality Gate i statusem webhooka dla każdego klienta.
+- `POST /trigger/:clientId` — ręczne dodanie wybranego klienta do kolejki (z nagłówkiem `Authorization: Bearer $ADMIN_TOKEN`, jeśli ustawiono `ADMIN_TOKEN`).
 
-W panelu Coolify przejdź do swojego serwisu i dodaj następujące zmienne:
+## Harmonogram (bez kolizji)
 
-- `OPENAI_API_KEY` - klucz API z OpenAI.
-- `GITHUB_TOKEN` - Twój uniwersalny klucz do GitHuba (Personal Access Token), który ma uprawnienia do edytowania repozytoriów wszystkich klientów.
+- **B2B (`brosystems`)**: poniedziałek, środa, piątek o `09:00 UTC` (`0 9 * * 1,3,5`).
+- **B2C (8 obiektów)**: 1× w tygodniu, rozłożone na osobne dni i godziny (pon–pt, 09:00–11:00 UTC).
 
-### 2. Mapowanie Wolumenów (Storage)
+## Uruchomienie i testy lokalne
 
-W Coolify skonfiguruj "Persistent Storage" (Storage w zakładce serwisów):
-- Mapowanie do `/app/config` - aby przetrzymywać konfigurację `clients.json`.
-- Mapowanie do `/app/data` - aby zapisywać i nie tracić historii `history.json` podczas restartów kontenera.
-
-### 3. Konfiguracja Klientów
-
-Przykładowy plik `config/clients.json`:
-
-```json
-[
-  {
-    "clientId": "domki-koscielisko",
-    "clientName": "Domki pod Giewontem",
-    "clientType": "całoroczne domki z sauną",
-    "location": "Kościelisko, Podhale",
-    "attractionsList": ["Dolina Kościeliska (800m)", "Termy Chocholowskie (8km)", "Witów-Ski (5km)"],
-    "keywords": ["domki kościelisko", "noclegi z sauną podhale", "gdzie na majówkę w góry"],
-    "githubRepo": "twoj-username/domki-koscielisko-web",
-    "destinationFolder": "src/content/blog",
-    "cronSchedule": "0 9 * * 1"
-  }
-]
-```
-
-## Lokalne Uruchomienie
-
-1. Sklonuj repozytorium.
-2. Skopiuj plik `.env.example` (jeśli istnieje) lub stwórz plik `.env` i uzupełnij klucze.
-3. Wykonaj komendę:
 ```bash
 npm install
-npm run dev
-```
-
-Podczas pracy w trybie produkcyjnym użyj:
-```bash
-npm run build
-npm start
+npm test                  # kompilacja TS + testy jednostkowe i symulacje anty-duplikacji
+npm run dry-run -- brosystems   # podgląd generacji bez pusha na GitHuba
+npm run build && npm start
 ```
