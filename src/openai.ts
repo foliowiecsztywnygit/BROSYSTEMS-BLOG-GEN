@@ -9,6 +9,12 @@ import {
   validateArticle,
 } from './quality';
 import { computeTokenSimilarity, TopicBrief } from './topics';
+import {
+  discoverLongTailQueries,
+  formatAutocompleteBlock,
+  OpeningHookSpec,
+  selectOpeningHook,
+} from './autocomplete';
 
 const OPENAI_TIMEOUT_MS = Number(process.env.OPENAI_TIMEOUT_MS || '120000');
 const OPENAI_MODEL = process.env.OPENAI_MODEL || 'gpt-4.1';
@@ -282,6 +288,8 @@ function buildB2BPrompts(params: {
   currentDate: string;
   polishDate: string;
   year: number;
+  openingHook: OpeningHookSpec;
+  autocompleteQueries: string[];
 }): { systemPrompt: string; userPrompt: string } {
   const {
     client,
@@ -293,6 +301,8 @@ function buildB2BPrompts(params: {
     currentDate,
     polishDate,
     year,
+    openingHook,
+    autocompleteQueries,
   } = params;
 
   const blogBase = (client.blogBasePath || '/blog').replace(/\/+$/, '');
@@ -396,6 +406,13 @@ ${existingTitles.slice(-30).map((t) => `- ${t}`).join('\n') || '- Brak wcześnie
 - Zachowanie gości: ${seasonal.guestBehavior}
 (Nawiąż do sezonu lekko i naturalnie tylko tam, gdzie ma to sens dla tego tematu — artykuł ma pozostać wartościowy jako treść evergreen.)
 
+## STYL OTWARCIA (OBOWIĄZKOWY DLA 1. AKAPITU — ZERO POWTARZALNYCH WSTĘPÓW)
+- **Wzorzec otwarcia:** ${openingHook.name}
+- **Instrukcja:** ${openingHook.instruction}
+
+## REALNE ZAPYTANIA Z GOOGLE AUTOCOMPLETE (PL — wpleć naturalnie, gdzie pasują)
+${formatAutocompleteBlock(autocompleteQueries)}
+
 ## ZWERYFIKOWANE FAKTY Z RESEARCHU (WEB SEARCH)
 ${
   factSheet
@@ -418,6 +435,8 @@ function buildB2CPrompts(params: {
   currentDate: string;
   polishDate: string;
   year: number;
+  openingHook: OpeningHookSpec;
+  autocompleteQueries: string[];
 }): { systemPrompt: string; userPrompt: string } {
   const {
     client,
@@ -429,6 +448,8 @@ function buildB2CPrompts(params: {
     currentDate,
     polishDate,
     year,
+    openingHook,
+    autocompleteQueries,
   } = params;
 
   const blogBase = (client.blogBasePath || '/blog').replace(/\/+$/, '');
@@ -506,6 +527,13 @@ ${existingTitles.slice(-25).map((t) => `- ${t}`).join('\n') || '- Brak wcześnie
 - Pogoda: ${seasonal.weatherContext}
 - Ruch turystyczny: ${seasonal.tourismPhase}
 
+## STYL OTWARCIA (OBOWIĄZKOWY DLA 1. AKAPITU)
+- **Wzorzec otwarcia:** ${openingHook.name}
+- **Instrukcja:** ${openingHook.instruction}
+
+## REALNE ZAPYTANIA TURYSTÓW Z GOOGLE AUTOCOMPLETE (PL — wpleć naturalnie)
+${formatAutocompleteBlock(autocompleteQueries)}
+
 ## ZWERYFIKOWANE FAKTY Z RESEARCHU (WEB SEARCH)
 ${
   factSheet
@@ -536,13 +564,23 @@ export async function generateContent(
   const monthName = POLISH_MONTHS_NOMINATIVE[now.getMonth()];
   const isB2B = isB2BClient(client);
   const seasonal = getSeasonalContext(now);
+  const openingHook = selectOpeningHook(client.clientId, topic.id, existingArticles.length);
 
   console.log(
-    `[OpenAI] Pipeline start (${isB2B ? 'B2B' : 'B2C'}) for "${client.clientId}" | topic="${topic.id}" | ${day} ${monthName} ${year}`
+    `[OpenAI] Pipeline start (${isB2B ? 'B2B' : 'B2C'}) for "${client.clientId}" | topic="${topic.id}" | hook="${openingHook.id}" | ${day} ${monthName} ${year}`
   );
 
-  // Stage 1: Web search fact verification
-  const { factSheet, sources } = await researchTopicWithWebSearch(client, topic, year);
+  // Stage 1: Web search fact verification + free Polish Google Autocomplete long-tail discovery (parallel)
+  const [{ factSheet, sources }, autocompleteQueries] = await Promise.all([
+    researchTopicWithWebSearch(client, topic, year),
+    discoverLongTailQueries(topic.primaryKeyword, client.location, isB2B),
+  ]);
+
+  if (autocompleteQueries.length > 0) {
+    console.log(
+      `[SEO Autocomplete] Loaded ${autocompleteQueries.length} Polish long-tail queries for "${topic.primaryKeyword}".`
+    );
+  }
 
   // Prepare real internal linking candidates from GitHub
   const linkCandidates = selectInternalLinkCandidates(topic, existingArticles, 10);
@@ -560,6 +598,8 @@ export async function generateContent(
         currentDate,
         polishDate,
         year,
+        openingHook,
+        autocompleteQueries,
       })
     : buildB2CPrompts({
         client,
@@ -571,6 +611,8 @@ export async function generateContent(
         currentDate,
         polishDate,
         year,
+        openingHook,
+        autocompleteQueries,
       });
 
   const openai = getOpenAIClient();
